@@ -2,6 +2,30 @@
 
 在浏览器中查看本机 Cursor CLI 与 IDE 的对话、工具调用、文件差异和模型用量。适合在后台运行编程任务时跟进进度，或在任务结束后逐轮复盘。独立社区工具，与 Cursor 官方无隶属关系。
 
+## 运行截图
+
+以下截图来自运行中的 Cursor Monitor，使用虚构项目和模拟会话数据。
+
+![查看对话、工具调用状态与回放进度](docs/images/chat.png)
+
+| 查看代码变更 | 查看模型用量和会话排行 |
+| --- | --- |
+| [![逐文件对比修改前后的代码](docs/images/diff.png)](docs/images/diff.png) | [![按项目与日期统计 Token](docs/images/usage.png)](docs/images/usage.png) |
+
+## 让 Agent 帮你安装并启动
+
+把下面这段话复制给能操作本机终端的编程 Agent：
+
+```text
+请在我的电脑上下载并启动 Cursor Monitor，仓库是 https://github.com/Mmmm008/cursor-monitor 。
+
+1. 检查操作系统、Node.js 和 npm。使用 Node.js 22.18 以上的 22.x 或 24 LTS。缺少依赖时先告诉我，不要自行更改系统配置。
+2. 只从该仓库最新正式 GitHub Release 下载 cursor-monitor-v版本号.zip 和同名 .zip.sha256 文件。计算 ZIP 的 SHA-256 并比对，缺失或不匹配就停止。解压到用户目录下独立、长期保留的工具目录，不覆盖已有文件。
+3. 阅读 README 和启动脚本。Windows 运行 start.cmd，macOS 运行 sh start.command，Linux 运行 sh start.sh。保持服务运行，只监听 127.0.0.1。如果 17890 端口已占用，先核实是否已有实例，不要终止其他程序。
+4. 验证页面和 /api/ide/status 可访问，打开本地页面并告诉我安装位置、访问地址及停止方法。默认不要改动我的 Hooks 或上传会话数据。
+5. 提醒我如需 IDE 采集，在侧栏打开开关后重启 Cursor 并创建新对话。如需 CLI 采集，在项目目录运行 npm run install-hooks。
+```
+
 ## 快速开始
 
 需要 Node.js 22.18 以上的 22.x 或 Node.js 24 LTS，以及 npm。将源码放在长期保留的目录。首次运行需要联网安装依赖。
