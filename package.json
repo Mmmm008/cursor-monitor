@@ -1,0 +1,39 @@
+{
+  "name": "cursor-monitor",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.18.0 || >=24.0.0"
+  },
+  "scripts": {
+    "report": "node report.ts",
+    "install-hooks": "node register.ts install",
+    "remove-hooks": "node register.ts remove",
+    "build": "vite build",
+    "start": "node server.ts",
+    "test": "node --test tests/hooks.test.mjs",
+    "ide:status": "node ide.ts status",
+    "ide:on": "node ide.ts install",
+    "ide:off": "node ide.ts remove"
+  },
+  "dependencies": {
+    "diff": "^10.0.1",
+    "dompurify": "^3.5.2",
+    "lucide-vue-next": "^0.577.0",
+    "marked": "^18.4.5",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^7.3.8"
+  },
+  "version": "0.1.0",
+  "description": "Local timeline, replay and token usage for Cursor IDE and CLI sessions",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mmmm008/cursor-monitor.git"
+  }
+}
