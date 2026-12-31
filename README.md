@@ -130,7 +130,7 @@ npm version patch
 git push origin main --follow-tags
 ```
 
-GitHub Actions 仅在推送版本标签时运行。标签必须与 package.json 版本一致，例如 v0.1.0。Linux、Windows 和 macOS 上的安装、单元测试和构建全部通过后，工作流从 Git 跟踪文件生成源码 ZIP 与校验文件并创建 Release。正常分支提交不会发版。
+GitHub Actions 仅在推送版本标签时运行。标签必须与 package.json 版本一致，例如 v0.1.0。macOS 独立验证。Linux 和 Windows 上的安装、单元测试和构建通过后，工作流从 Git 跟踪文件生成源码 ZIP 与校验文件并创建 Release。正常分支提交不会发版。
 
 ## 许可证
 

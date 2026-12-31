@@ -16,8 +16,23 @@ jobs:
   verify:
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check release version
+        run: node -e "require('node:assert/strict').equal(process.env.RELEASE_TAG, 'v' + require('./package.json').version)"
+      - run: npm ci --include=dev
+      - run: npm test
+      - run: npm run build
+  macos:
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,4 +68,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           name="cursor-monitor-${RELEASE_TAG}"
-          gh release create "$RELEASE_TAG" "$name.zip" "$name.zip.sha256" --verify-tag --title "Cursor Monitor $RELEASE_TAG" --generate-notes
+          gh release create "$RELEASE_TAG" "$name.zip" "$name.zip.sha256" --verify-tag --title "Cursor Monitor $RELEASE_TAG" --generate-notes --notes "Source archive. Windows and Linux checks passed. Check the Actions tab for the independent macOS job."
